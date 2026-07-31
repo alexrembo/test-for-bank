@@ -85,8 +85,8 @@ export const ModalAddMember = ({ onClose, handleAddMember, fieldsKeys }: ModalAd
                 })}
 
                 <ButtonGroup>
-                    <Button onClick={onClose}>{TEXTS.CANCEL}</Button>
-                    <Button onClick={handleSubmit} variant='success'>{TEXTS.SAVE}</Button>
+                    <Button type='button' onClick={onClose}>{TEXTS.CANCEL}</Button>
+                    <Button type="submit" variant='success'>{TEXTS.SAVE}</Button>
                 </ButtonGroup>
             </Form>
         </>

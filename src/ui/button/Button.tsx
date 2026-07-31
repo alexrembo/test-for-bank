@@ -3,10 +3,11 @@ import { StyledButton } from './Button.styles';
 
 interface ButtonProps {
     children: ReactNode;
-    onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+    onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
     disabled?: boolean;
     variant?: 'secondary' | 'success';
     className?: string;
+    type?: 'button' | 'reset' | 'submit';
 }
 
 function Button({ 
@@ -14,10 +15,12 @@ function Button({
     onClick, 
     variant = 'secondary', 
     disabled = false,
-    className 
+    className,
+    type = 'button'
 }: ButtonProps) {
     return (
         <StyledButton 
+            type={type}
             disabled={disabled} 
             $variant={variant}
             onClick={onClick}
