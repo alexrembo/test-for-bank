@@ -23,15 +23,11 @@ function App() {
     const fieldsKeys = sampleRow ? Object.keys(sampleRow).filter(key => key !== 'id') : [];
 
     useEffect(() => {
-        let isMounted = true;
-
         const loadData = async () => {
             setLoading(true);
             try {
                 const { data } = await fetchPrivateTeamData();
                 
-                if (!isMounted) return; 
-
                 const rows = new Map(data.map(item => [item.id, item]));
                 const ids = data.map(item => item.id);
                 
@@ -40,17 +36,11 @@ function App() {
             } catch (error) {
                 console.error('Failed to fetch team data:', error);
             } finally {
-                if (isMounted) {
-                    setLoading(false);
-                }
+                setLoading(false);
             }
         };
 
         loadData();
-
-        return () => {
-            isMounted = false;
-        };
     }, [])
 
     const handleCloseModal = () => {
